@@ -4,475 +4,16 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Personal Projects - Jiyong Park</title>
-    <style>
-        @import url('https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;600;700&display=swap');
-
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: 'Noto Sans KR', -apple-system, BlinkMacSystemFont, sans-serif;
-            line-height: 1.7;
-            color: #1e293b;
-            background: linear-gradient(180deg, #f8fafc 0%, #f1f5f9 100%);
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 1000px;
-            margin: 0 auto;
-            padding: 50px 24px;
-        }
-
-        /* Header */
-        .header {
-            text-align: center;
-            margin-bottom: 60px;
-        }
-
-        .header h1 {
-            font-size: 2.5rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 8px;
-        }
-
-        .header .subtitle {
-            font-size: 1.05rem;
-            color: #64748b;
-            margin-bottom: 28px;
-        }
-
-        .header .intro {
-            max-width: 600px;
-            margin: 0 auto;
-            font-size: 0.95rem;
-            color: #64748b;
-            line-height: 1.8;
-        }
-
-        .header .intro .highlight {
-            color: #3b82f6;
-            font-weight: 600;
-        }
-
-        /* Projects */
-        .projects {
-            display: flex;
-            flex-direction: column;
-            gap: 32px;
-        }
-
-        /* Project Card */
-        .project-card {
-            background: #fff;
-            border-radius: 16px;
-            overflow: hidden;
-            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .project-card:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.12);
-        }
-
-        .project-layout {
-            display: grid;
-            grid-template-columns: 420px 1fr;
-        }
-
-        /* Image Gallery Section */
-        .project-gallery {
-            background: #0f172a;
-            display: flex;
-            flex-direction: column;
-            position: relative;
-            min-height: 340px;
-        }
-
-        .gallery-main {
-            flex: 1;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            padding: 16px;
-            overflow: hidden;
-        }
-
-        .gallery-main a {
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            width: 100%;
-        }
-
-        .gallery-main img {
-            max-width: 100%;
-            max-height: 260px;
-            object-fit: contain;
-            border-radius: 8px;
-            transition: transform 0.3s ease;
-        }
-
-        .gallery-main a:hover img {
-            transform: scale(1.03);
-        }
-
-        /* Image Hover Overlay */
-        .gallery-main a {
-            position: relative;
-        }
-
-        .image-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
-            background: rgba(0, 0, 0, 0.6);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            opacity: 0;
-            transition: opacity 0.3s ease;
-            border-radius: 8px;
-        }
-
-        .gallery-main a:hover .image-overlay {
-            opacity: 1;
-        }
-
-        .overlay-text {
-            color: white;
-            font-size: 0.95rem;
-            font-weight: 600;
-            padding: 10px 20px;
-            border: 2px solid white;
-            border-radius: 8px;
-            background: rgba(59, 130, 246, 0.8);
-        }
-
-        /* Thumbnail Strip */
-        .gallery-thumbs {
-            display: flex;
-            gap: 8px;
-            padding: 12px 16px;
-            background: rgba(0,0,0,0.3);
-            justify-content: center;
-        }
-
-        .gallery-thumbs a {
-            display: block;
-            border-radius: 6px;
-            overflow: hidden;
-            opacity: 0.7;
-            transition: all 0.2s ease;
-            border: 2px solid transparent;
-        }
-
-        .gallery-thumbs a:hover {
-            opacity: 1;
-            border-color: #3b82f6;
-        }
-
-        .gallery-thumbs img {
-            height: 50px;
-            width: auto;
-            display: block;
-        }
-
-        /* Mobile Gallery */
-        .mobile-gallery {
-            background: linear-gradient(135deg, #1e293b 0%, #334155 100%);
-        }
-
-        .mobile-gallery .gallery-main {
-            padding: 20px 16px;
-        }
-
-        .mobile-gallery .gallery-main img {
-            width: 100%;
-            height: auto;
-            max-height: none;
-            max-width: 100%;
-            object-fit: contain;
-            border-radius: 16px;
-            box-shadow: 0 16px 32px rgba(0, 0, 0, 0.4);
-        }
-
-        .mobile-gallery .gallery-thumbs img {
-            height: 60px;
-            border-radius: 8px;
-        }
-
-        /* Phone App Gallery - for tall phone screenshots */
-        .phone-gallery .gallery-main img {
-            width: auto;
-            max-width: 100%;
-            max-height: 280px;
-        }
-
-        /* Project Type Badge */
-        .project-type-badge {
-            position: absolute;
-            top: 12px;
-            left: 12px;
-            padding: 5px 12px;
-            border-radius: 6px;
-            font-size: 0.7rem;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 0.5px;
-            z-index: 10;
-        }
-
-        .badge-web { background: #3b82f6; color: white; }
-        .badge-game { background: #22c55e; color: white; }
-        .badge-desktop { background: #8b5cf6; color: white; }
-        .badge-mobile { background: #f97316; color: white; }
-
-        /* Content Section */
-        .project-content {
-            padding: 28px 32px;
-            display: flex;
-            flex-direction: column;
-        }
-
-        .project-header {
-            margin-bottom: 16px;
-        }
-
-        .project-title {
-            font-size: 1.35rem;
-            font-weight: 700;
-            color: #0f172a;
-            margin-bottom: 4px;
-        }
-
-        .project-subtitle {
-            font-size: 0.9rem;
-            color: #64748b;
-        }
-
-        /* Description */
-        .project-description {
-            font-size: 0.92rem;
-            color: #475569;
-            line-height: 1.75;
-            margin-bottom: 18px;
-            flex-grow: 1;
-        }
-
-        .project-description strong {
-            color: #1e293b;
-            font-weight: 600;
-        }
-
-        /* Features List */
-        .feature-list {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px 16px;
-            margin-bottom: 18px;
-            font-size: 0.85rem;
-            color: #64748b;
-        }
-
-        .feature-list li {
-            list-style: none;
-            display: flex;
-            align-items: center;
-            gap: 6px;
-        }
-
-        .feature-list li::before {
-            content: "";
-            width: 4px;
-            height: 4px;
-            background: #3b82f6;
-            border-radius: 50%;
-        }
-
-        /* Tech Tags */
-        .tech-tags {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 6px;
-            margin-bottom: 20px;
-        }
-
-        .tech-tag {
-            padding: 4px 10px;
-            background: #f1f5f9;
-            border-radius: 5px;
-            font-size: 0.8rem;
-            color: #475569;
-            font-weight: 500;
-        }
-
-        .tech-tag.primary {
-            background: #1e293b;
-            color: #fff;
-        }
-
-        /* Links */
-        .project-links {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 8px;
-            margin-top: auto;
-            padding-top: 16px;
-            border-top: 1px solid #f1f5f9;
-        }
-
-        .project-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 6px;
-            padding: 8px 16px;
-            border-radius: 8px;
-            font-size: 0.85rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.2s ease;
-        }
-
-        .link-primary {
-            background: #3b82f6;
-            color: white;
-        }
-
-        .link-primary:hover {
-            background: #2563eb;
-            transform: translateY(-1px);
-        }
-
-        .link-secondary {
-            background: #f1f5f9;
-            color: #475569;
-        }
-
-        .link-secondary:hover {
-            background: #e2e8f0;
-        }
-
-        .link-icon {
-            width: 16px;
-            height: 16px;
-        }
-
-        /* Status */
-        .status-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 5px;
-            padding: 3px 10px;
-            border-radius: 12px;
-            font-size: 0.7rem;
-            font-weight: 600;
-            margin-left: 10px;
-            vertical-align: middle;
-        }
-
-        .status-released {
-            background: #dcfce7;
-            color: #16a34a;
-        }
-
-        .status-dev {
-            background: #fef3c7;
-            color: #d97706;
-        }
-
-        .status-dot {
-            width: 5px;
-            height: 5px;
-            border-radius: 50%;
-            background: currentColor;
-        }
-
-        .status-dev .status-dot {
-            animation: pulse 2s infinite;
-        }
-
-        @keyframes pulse {
-            0%, 100% { opacity: 1; }
-            50% { opacity: 0.4; }
-        }
-
-        /* Footer */
-        .footer {
-            text-align: center;
-            margin-top: 60px;
-            padding-top: 32px;
-            border-top: 1px solid #e2e8f0;
-        }
-
-        .footer-links {
-            display: flex;
-            justify-content: center;
-            gap: 24px;
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            color: #3b82f6;
-            text-decoration: none;
-            font-weight: 500;
-            font-size: 0.95rem;
-        }
-
-        .footer-links a:hover {
-            text-decoration: underline;
-        }
-
-        .footer p {
-            color: #94a3b8;
-            font-size: 0.85rem;
-        }
-
-        /* Responsive */
-        @media (max-width: 850px) {
-            .project-layout {
-                grid-template-columns: 1fr;
-            }
-
-            .project-gallery {
-                min-height: 280px;
-            }
-
-            .gallery-main img {
-                max-height: 200px;
-            }
-
-            .mobile-gallery .gallery-main img {
-                max-height: 200px;
-            }
-
-            .header h1 {
-                font-size: 2rem;
-            }
-        }
-
-        /* Print */
-        @media print {
-            body { background: white; }
-            .project-card {
-                box-shadow: none;
-                border: 1px solid #e2e8f0;
-                page-break-inside: avoid;
-            }
-        }
-    </style>
+    <link rel="alternate" hreflang="ko" href="portfolio.html">
+    <link rel="alternate" hreflang="en" href="portfolio_en.html">
+    <link rel="stylesheet" href="assets/portfolio.css">
+    <script defer src="assets/portfolio.js"></script>
 </head>
 <body>
     <div class="container">
         <!-- Header -->
         <header class="header">
+            <a class="language" lang="ko" hreflang="ko" href="portfolio.html">한국어</a>
             <h1>Personal Projects</h1>
             <p class="subtitle">Jiyong Park | Software Engineer</p>
             <p class="intro">
@@ -539,45 +80,35 @@
                 </div>
             </article>
 
-            <!-- Project 2: SpringFrog -->
-            <article class="project-card">
+            <!-- Project 2: SpringFrogInTheRain -->
+            <article class="project-card" id="springfrog">
                 <div class="project-layout">
-                    <div class="project-gallery mobile-gallery">
+                    <div class="project-gallery showcase">
                         <span class="project-type-badge badge-game">Game</span>
-                        <div class="gallery-main">
-                            <a href="https://springfrog.netlify.app/" target="_blank">
-                                <img src="https://springfrog.netlify.app/assets/images/Seasons.png"
-                                     alt="SpringFrog - Four Seasons Theme">
-                                <div class="image-overlay"><span class="overlay-text">View Details</span></div>
-                            </a>
-                        </div>
-                        <div class="gallery-thumbs">
-                            <a href="https://springfrog.netlify.app/" target="_blank">
-                                <img src="https://springfrog.netlify.app/assets/images/Seasons.png" alt="Seasons">
-                            </a>
-                            <a href="https://springfrog.netlify.app/" target="_blank">
-                                <img src="https://springfrog.netlify.app/assets/images/image12.png" alt="Jump Action">
-                            </a>
-                            <a href="https://springfrog.netlify.app/" target="_blank">
-                                <img src="https://springfrog.netlify.app/assets/images/image40.jpeg" alt="Collection">
-                            </a>
+                        <a class="cover" href="https://springfrog.netlify.app/#trailer" target="_blank" rel="noopener">
+                            <img src="assets/screenshots/springfrog/trailer.jpg" loading="lazy" alt="SpringFrog and a kitten sharing a pink umbrella">
+                            <span class="trailer"><svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M4 2v12l10-6z"/></svg>Watch trailer</span>
+                        </a>
+                        <div class="previews">
+                            <a href="assets/screenshots/springfrog/en/climb.jpg"><img src="assets/screenshots/springfrog/en/climb.jpg" loading="lazy" alt="SpringFrog jumping between lily pads in the rain"></a>
+                            <a href="assets/screenshots/springfrog/en/fever.jpg"><img src="assets/screenshots/springfrog/en/fever.jpg" loading="lazy" alt="Golden Fever clearing the way"></a>
+                            <a href="assets/screenshots/springfrog/en/race.jpg"><img src="assets/screenshots/springfrog/en/race.jpg" loading="lazy" alt="Players racing up the same stage"></a>
+                            <a href="assets/screenshots/springfrog/en/story.jpg"><img src="assets/screenshots/springfrog/en/story.jpg" loading="lazy" alt="Comic panels from Story Mode"></a>
+                            <a href="assets/screenshots/springfrog/en/characters.jpg"><img src="assets/screenshots/springfrog/en/characters.jpg" loading="lazy" alt="All 13 playable characters"></a>
                         </div>
                     </div>
                     <div class="project-content">
                         <div class="project-header">
-                            <h2 class="project-title">
-                                SpringFrog
-                                <span class="status-badge status-released"><span class="status-dot"></span>Released</span>
-                            </h2>
-                            <p class="project-subtitle">Casual Jump Action Mobile Game</p>
+                            <h2 class="project-title">SpringFrog in the Rain <span class="status-badge status-released"><span class="status-dot"></span>Released</span></h2>
+                            <p class="project-subtitle">A vertical platformer for iOS and Android</p>
                         </div>
                         <p class="project-description">
-                            A game where you jump upward while dodging various weather hazards to save a frog village in danger. Handled the <strong>entire process including Unity game development, graphic design, and operation</strong>, and released on Google Play Store.
+                            I built this game around <strong>near misses</strong>. Skim past raindrops and snowballs to fill the Fever gauge, then burst through everything in your path. I designed and programmed the game, drew the characters and composed the menu and multiplayer music.
                         </p>
                         <ul class="feature-list">
-                            <li>Game planning & level design</li>
-                            <li>Unity game development</li>
-                            <li>Graphic design & animation</li>
+                            <li>50 story stages</li>
+                            <li>Real-time races for up to 30 players</li>
+                            <li>13 characters</li>
                         </ul>
                         <div class="tech-tags">
                             <span class="tech-tag primary">Unity</span>
@@ -585,74 +116,101 @@
                             <span class="tech-tag">Firebase</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://springfrog.netlify.app/" target="_blank" class="project-link link-primary">
-                                Landing Page
-                            </a>
-                            <a href="https://play.google.com/store/apps/details?id=com.zongzong.springfrog" target="_blank" class="project-link link-secondary">
-                                <svg class="link-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M3,20.5V3.5C3,2.91 3.34,2.39 3.84,2.15L13.69,12L3.84,21.85C3.34,21.6 3,21.09 3,20.5M16.81,15.12L6.05,21.34L14.54,12.85L16.81,15.12M20.16,10.81C20.5,11.08 20.75,11.5 20.75,12C20.75,12.5 20.53,12.9 20.18,13.18L17.89,14.5L15.39,12L17.89,9.5L20.16,10.81M6.05,2.66L16.81,8.88L14.54,11.15L6.05,2.66Z"/></svg>
-                                Google Play
-                            </a>
+                            <a href="https://springfrog.netlify.app/" target="_blank" rel="noopener" class="project-link link-primary">Game site</a>
+                            <a href="https://play.google.com/store/apps/details?id=com.zongzong.springfrog&amp;hl=en" target="_blank" rel="noopener" class="project-link link-secondary">Google Play</a>
+                            <a href="https://apps.apple.com/app/id6847183668" target="_blank" rel="noopener" class="project-link link-secondary">App Store</a>
                         </div>
                     </div>
                 </div>
             </article>
 
             <!-- Project 3: EasyGo -->
-            <article class="project-card">
+            <article class="project-card" id="easygo">
                 <div class="project-layout">
-                    <div class="project-gallery">
+                    <div class="project-gallery showcase">
                         <span class="project-type-badge badge-desktop">Desktop</span>
-                        <div class="gallery-main">
-                            <a href="https://easyxgo.netlify.app/" target="_blank">
-                                <img src="assets/screenshots/easygo/main_window.png"
-                                     alt="EasyGo - Main Window">
-                                <div class="image-overlay"><span class="overlay-text">View Details</span></div>
-                            </a>
-                        </div>
-                        <div class="gallery-thumbs">
-                            <a href="https://easyxgo.netlify.app/" target="_blank">
-                                <img src="assets/screenshots/easygo/quick_view.png" alt="QuickView">
-                            </a>
-                            <a href="https://easyxgo.netlify.app/" target="_blank">
-                                <img src="assets/screenshots/easygo/copy_clipboard.png" alt="Clipboard">
-                            </a>
-                            <a href="https://easyxgo.netlify.app/" target="_blank">
-                                <img src="assets/screenshots/easygo/add_link.png" alt="Add Link">
-                            </a>
+                        <a class="cover" href="assets/screenshots/easygo/en/quickview.png">
+                            <img src="assets/screenshots/easygo/en/quickview.png" loading="lazy" alt="QuickView search and shortcuts in EasyGo">
+                            <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </a>
+                        <div class="previews">
+                            <a href="assets/screenshots/easygo/en/links.png"><img src="assets/screenshots/easygo/en/links.png" loading="lazy" alt="Files, folders and websites in the Link tab"></a>
+                            <a href="assets/screenshots/easygo/en/clipboard.png"><img src="assets/screenshots/easygo/en/clipboard.png" loading="lazy" alt="Saved text and images in the Clipboard tab"></a>
+                            <a href="assets/screenshots/easygo/en/mascot.png"><img src="assets/screenshots/easygo/en/mascot.png" loading="lazy" alt="Choosing a desktop mascot"></a>
                         </div>
                     </div>
                     <div class="project-content">
                         <div class="project-header">
-                            <h2 class="project-title">EasyGo</h2>
-                            <p class="project-subtitle">Unified Shortcut Manager for Windows</p>
+                            <h2 class="project-title">EasyGo <span class="status-badge status-released"><span class="status-dot"></span>Released</span></h2>
+                            <p class="project-subtitle">A shortcut and clipboard manager for Windows</p>
                         </div>
                         <p class="project-description">
-                            A productivity tool for <strong>quick access to files, folders, web pages, and clipboard via hotkeys</strong>, with a <strong>QuickView popup</strong> for real-time search from anywhere. Actively used by colleagues at work.
+                            I built EasyGo for the folders I open every morning and the replies I paste all day. Press <strong>Ctrl+Shift+Q</strong> in any app, type a few letters in QuickView, then hit Enter to open a file or copy a saved reply.
                         </p>
                         <ul class="feature-list">
-                            <li>QuickView popup</li>
-                            <li>Clipboard storage & quick access</li>
-                            <li>Explorer/Browser integration</li>
+                            <li>Per-item hotkeys</li>
+                            <li>Local storage</li>
+                            <li>Drag and drop onto a desktop mascot</li>
                         </ul>
                         <div class="tech-tags">
-                            <span class="tech-tag primary">.NET</span>
-                            <span class="tech-tag primary">WPF</span>
+                            <span class="tech-tag primary">C#</span>
+                            <span class="tech-tag primary">.NET 8</span>
+                            <span class="tech-tag">WPF</span>
                             <span class="tech-tag">Windows API</span>
                         </div>
                         <div class="project-links">
-                            <a href="https://easyxgo.netlify.app/" target="_blank" class="project-link link-primary">
-                                Landing Page
-                            </a>
-
-                            <a href="https://apps.microsoft.com/store/detail/9NVWW08R18JT" target="_blank" class="project-link link-secondary">
-                                Download
-                            </a>
+                            <a href="https://easyxgo.netlify.app/" target="_blank" rel="noopener" class="project-link link-primary">EasyGo website</a>
+                            <a href="https://apps.microsoft.com/detail/9nvww08r18jt?hl=en-US" target="_blank" rel="noopener" class="project-link link-secondary">Microsoft Store</a>
                         </div>
                     </div>
                 </div>
             </article>
 
-            <!-- Project 4: Daily Quest -->
+            <!-- Project 4: Nodakbul -->
+            <article class="project-card" id="nodakbul">
+                <div class="project-layout">
+                    <div class="project-gallery showcase">
+                        <span class="project-type-badge badge-web">Web</span>
+                        <a class="cover" href="assets/screenshots/nodakbul/campfire.jpg">
+                            <img src="assets/screenshots/nodakbul/campfire.jpg" loading="lazy" alt="Two friends by a campfire in the forest">
+                            <span class="demo-note">Staged demo</span>
+                            <svg class="expand" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4H4v5m11-5h5v5M9 20H4v-5m11 5h5v-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+                        </a>
+                        <div class="previews">
+                            <a href="assets/screenshots/nodakbul/forest.jpg"><img src="assets/screenshots/nodakbul/forest.jpg" loading="lazy" alt="Sharing tea around a forest campfire"></a>
+                            <a href="assets/screenshots/nodakbul/beach.jpg"><img src="assets/screenshots/nodakbul/beach.jpg" loading="lazy" alt="A calico cat curled up on a lap by the beach campfire"></a>
+                            <a href="assets/screenshots/nodakbul/snow.jpg"><img src="assets/screenshots/nodakbul/snow.jpg" loading="lazy" alt="Looking down at a snowy campsite"></a>
+                            <a href="assets/screenshots/nodakbul/sky.jpg"><img src="assets/screenshots/nodakbul/sky.jpg" loading="lazy" alt="Orion in the night sky"></a>
+                        </div>
+                    </div>
+                    <div class="project-content">
+                        <div class="project-header">
+                            <h2 class="project-title">Nodakbul</h2>
+                            <p class="project-subtitle">Campfire voice calls for 2–4 people</p>
+                        </div>
+                        <p class="project-description">
+                            I wanted the quiet moments on a call to feel like <strong>sitting together</strong>. When someone adds a log, everyone sees the fire flare up. Lean back to see the constellations over Seoul as they appear right now.
+                        </p>
+                        <ul class="feature-list">
+                            <li>Shared rain sounds and music</li>
+                            <li>First impressions game</li>
+                            <li>Group voting cards</li>
+                        </ul>
+                        <div class="tech-tags">
+                            <span class="tech-tag primary">Three.js</span>
+                            <span class="tech-tag primary">WebRTC</span>
+                            <span class="tech-tag">Cloudflare Workers</span>
+                            <span class="tech-tag">Durable Objects</span>
+                        </div>
+                        <div class="project-links">
+                            <a href="https://nodakbul.web.app/" target="_blank" rel="noopener" class="project-link link-primary">Open Nodakbul</a>
+                            <a href="https://nodakbul.web.app/about.html" target="_blank" rel="noopener" class="project-link link-secondary">About (Korean)</a>
+                        </div>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Project 5: Daily Quest -->
             <article class="project-card">
                 <div class="project-layout">
                     <div class="project-gallery mobile-gallery phone-gallery">
@@ -719,5 +277,17 @@
             <p style="font-size: 0.8rem;">Contact: <a href="mailto:qkrwldyd19@gmail.com" style="color: #3b82f6;">qkrwldyd19@gmail.com</a></p>
         </footer>
     </div>
+
+    <dialog class="viewer" aria-label="Project images">
+        <form method="dialog">
+            <button class="close" aria-label="Close" autofocus>×</button>
+        </form>
+        <img alt="">
+        <div class="viewer-controls">
+            <button class="prev" aria-label="Previous image">‹</button>
+            <p aria-live="polite"></p>
+            <button class="next" aria-label="Next image">›</button>
+        </div>
+    </dialog>
 </body>
 </html>
